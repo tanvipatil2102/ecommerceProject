@@ -1,0 +1,13 @@
+.navbar-light .navbar-nav .active>
+.nav-link, .navbar-light .navbar-nav 
+.nav-link.active, .navbar-light 
+.navbar-nav .nav-link.show, 
+.navbar-light .navbar-nav .show>.nav-link {
+    font-weight: 500;
+    color: red;
+    border-bottom: 2px solid red;
+}
+
+.marginLeft{
+    margin-left: 30%;
+}

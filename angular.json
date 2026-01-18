@@ -28,6 +28,9 @@
               "src/assets"
             ],
             "styles": [
+              "node_modules/swiper/swiper-bundle.min.css",
+              "bootstrap/dist/css/bootstrap.min.css",
+              "./node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
               "src/styles.scss"
             ],
             "scripts": []
@@ -96,6 +99,7 @@
               "src/assets"
             ],
             "styles": [
+              "./node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
               "src/styles.scss"
             ],
             "scripts": []
@@ -103,5 +107,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "1f4fd8e9-75ae-40b0-9957-b0c211ca8e9a"
   }
 }

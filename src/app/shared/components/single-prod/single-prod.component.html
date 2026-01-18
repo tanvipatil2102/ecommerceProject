@@ -1,0 +1,53 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-5 d-flex">
+            <div class="sideImgs">
+                <img *ngFor="let img of getProdObj.images" [src]="img" alt="" class="img-fluid" (click)="getProdObj.image_url = img"
+                [ngClass]="{
+                    'active' : getProdObj.image_url === img
+                }"
+                >
+            </div>
+            <div class="main-img align-self-center">
+                <img [src]="getProdObj.image_url" alt="" >
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="heading">
+                <h3 class="font-weight-bold">{{getProdObj.title}}</h3>
+            </div>
+            <div class="reviews d-flex">
+                <div class="rating d-flex align-items-center justify-content-center"
+                    [ngClass]="{
+                        'bg-success' : getProdObj.rating > 4,
+                        'bg-warning' : getProdObj.rating < 4 && getProdObj.rating > 3,
+                        'bg-danger' : getProdObj.rating < 3
+                    }"
+                    >
+                        <span class="px-2">{{getProdObj.rating}}</span>
+                        <mat-icon>star</mat-icon>
+                    </div>
+                    <span class="text-muted font-weight-bold mx-3">Ratings {{getProdObj.reviews_count}}</span>
+                    <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/fa_9e47c1.png" alt="" width="70" height="25px">
+            </div>
+            <div class="offer text-success mt-3 font-weight-bold" *ngIf="getProdObj.discount">
+                Get Extra {{getProdObj.discount}} Off.
+            </div>
+            <div class="price d-flex">
+                <h1 class="font-weight-bold mt-2">${{getProdObj.final_price}}</h1>
+                <span class="text-muted ml-3 mt-3 "><del>${{getProdObj.initial_price}}</del></span>
+                <span class="text-success mt-3 ml-3 font-weight-bold" *ngIf="getProdObj.discount">{{getProdObj.discount}} off.</span>
+            </div>
+            <div class="delivery">
+                {{getProdObj.delivery}}
+            </div>
+            <div class="prodDeatails">
+                <ul class="ml-0 pl-0 mt-3">
+                    <li *ngFor="let d of getProdObj.product_details">
+                        <img src="https://rukminim2.flixcart.com/www/36/36/promos/06/09/2016/c22c9fc4-0555-4460-8401-bf5c28d7ba29.png?q=90" [alt]="getProdObj.title" width="20px" class="mr-2">
+                        <strong>{{d.type}}</strong> : {{d.value}}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

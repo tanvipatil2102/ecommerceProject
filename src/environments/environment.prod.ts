@@ -1,3 +1,5 @@
 export const environment = {
-  production: true
+  production: true,
+  baseUrl : `http://localhost:3000`,
+  authUrl : `https://auth-git-main-iamrkjs-projects.vercel.app`
 };

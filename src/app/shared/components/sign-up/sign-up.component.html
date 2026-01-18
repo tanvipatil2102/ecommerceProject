@@ -1,0 +1,63 @@
+
+<div class="row ">
+    <div class="col-md-6">
+        <img src="assets\images\Screenshot (23).png" alt="" class="logInImg" width="100%">
+    </div>
+
+    <div class="col-md-4 offset-md-1">
+        <h1>{{logInActive ? "Log in to Exclusive." : "Create an account."}} </h1>
+        <h4>Enter your details below.</h4>
+
+        <form #signUpForm="ngForm" *ngIf="!logInActive" (ngSubmit)="signUpformSubmit()">
+            
+            <mat-form-field>
+                <mat-label>Email</mat-label>
+                <input type="text" matInput ngModel name="email" id="email" required>
+            </mat-form-field>
+            
+            <mat-form-field>
+                <mat-label>Password</mat-label>
+                <input type="password" matInput ngModel name="password" id="password" required>
+            </mat-form-field>
+            
+            <mat-form-field>
+                <mat-label>User Name</mat-label>
+                <mat-select ngModel name="userName" id="userName" required>
+                    <mat-option value="admin">Admin</mat-option>
+                    <mat-option value="buyer">Buyer</mat-option>
+                    <mat-option value="super-admin">Super Admin</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <button mat-raised-button color="warn" class="btn-block p-2 mt-2">Create Account</button>
+            <button mat-raised-button class="btn-block p-2 mt-2" type="button">
+                <img src="assets\images\google.png" alt="Google Img" width="30" height="30"/>
+                Sign Up With Google
+            </button>
+
+            <button class="btn text-center btn-block mt-4" (click)="logInActive = true" type="button">
+                <a href="javascript:;" class="text-dark">Already have an account?</a>
+                <span class="font-weight-bold"> Log In</span>
+            </button>
+        </form>
+
+        <form #logInForm="ngForm" *ngIf="logInActive" (ngSubmit)="logInFormSubmit()">
+            <mat-form-field>
+                <mat-label>Email</mat-label>
+                <input type="text" matInput ngModel name="email" id="email" required>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Password</mat-label>
+                <input type="password" matInput ngModel name="password" id="password" required>
+            </mat-form-field>
+
+            <div class="d-flex justify-content-between">
+                <button mat-raised-button color="warn" class="px-5 py-2 mt-2">Log in</button>
+
+                <button class="btn text-center  mt-4">
+                    <a href="javascript:;" class="text-danger" type="button" (click)="logInActive = false">Forget Password?</a>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
